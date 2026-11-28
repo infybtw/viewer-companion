@@ -5,7 +5,6 @@ import { createPreviewPageResolver } from "./preview-page";
 import { createUserscriptPreviewLoader, type UserscriptPreviewRequest } from "./userscript-preview";
 import { createSettings } from "./settings";
 import { createUserscriptSettingsStore } from "./userscript-settings";
-import { registerLatencyCatcher } from "./latency";
 import { createUserscriptAuth, relayUserscriptAuthCallback } from "./userscript-auth";
 import { UPLOAD_TIMEOUT_MS } from "./config";
 
@@ -17,7 +16,6 @@ relayUserscriptAuthCallback();
 const fetcher = createUserscriptFetch((details) => GM_xmlhttpRequest(details));
 const settings = createSettings(createUserscriptSettingsStore());
 const { auth, accounts } = createUserscriptAuth({ fetcher });
-registerLatencyCatcher(settings);
 registerPasteHandler(
   async (image) => {
     // Validate before refreshing a token, matching the extension background.
